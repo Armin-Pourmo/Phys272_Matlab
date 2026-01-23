@@ -13,7 +13,7 @@ R=zeros(numParticles,3 );     % creates an n X 3 matrix that will store the the 
  
 magnitude= zeros(numParticles,1); % creates an n x 1 matrix that stores the magnitutdes
 
-rHat = zeros(numParticles,1); % create  an n x 1 matrix that holds the unit vector from the source of the charge to the observation point
+rHat = zeros(numParticles,3); % create  an n x 3 matrix that holds the unit vector from the source of the charge to the observation point
 
 eField=zeros(numParticles,3); % creates ann n x 3 matrix that will hold the electric field created by each source
 
@@ -23,12 +23,12 @@ for i = 1:numParticles
     
     charges(i) = input(['Enter charge for particle ' num2str(i) ': ']);
     
-    R(i, :) = particles(i, :) - obsPoint; % Calculate the position vector from observation point to particle
+    R(i, :) = obsPoint-particles(i,:); % Calculate the position vector from observation point to particle
     
     magnitude(i)=norm(R(i,:));
-    rHat=R(i,:)./magnitude(i);
+    rHat(i, :)=R(i,:)./magnitude(i);
     
-    eField(i, :) = (eConst * charges(i) / magnitude(i)^2) * rHat; % Calculate electric field contribution from each particle
+    eField(i, :) = (eConst * charges(i) / magnitude(i)^2) * rHat(i, :); % Calculate electric field contribution from each particle
 
 end
 
